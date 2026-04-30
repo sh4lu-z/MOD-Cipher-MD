@@ -167,10 +167,11 @@ async function initTelegramAutomation(sock) {
     
 
     const client = new TelegramClient(new StringSession(SESSION_STRING), API_ID, API_HASH, {
-        connectionRetries: 15, 
-        requestRetries: 10,   
-        timeout: 60000,      
-        autoReconnect: true  
+        connectionRetries: 5,     // මේක 15 තිබ්බ එක 5ට අඩු කරන්න
+        requestRetries: 3,       // මේකත් අඩු කරන්න
+        timeout: 30000,          // තත්පර 30කට අඩු කරන්න
+        autoReconnect: true,
+        useWSS: true             // මේක අලුතින් දාන්න (WebSockets හරහා connect වෙන්න ට්‍රයි කරනවා, ඒක ටිකක් stable)
     });
 
     await client.start();
