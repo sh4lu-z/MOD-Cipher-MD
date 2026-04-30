@@ -93,13 +93,13 @@ async function processAndSendApk(message, sock) {
             const filePath = path.join(__dirname, realFileName);
             const targets = await ApkTarget.find({});
 
-   
+            // 1. ඩවුන්ලෝඩ් වෙන්න කලින් WhatsApp එකට මැසේජ් එක යැවීම
             if (targets.length > 0) {
                 console.log(`⏳ Notifying WhatsApp...`);
                 for (const target of targets) {
                     try {
                         await sock.sendMessage(target.jid, { 
-                            text: `⏳ *New Update...*\n\N📦 \`${realFileName}\`.` 
+                            text: `⏳ *Downloading New Update...*\n\n📦 \`${realFileName}\`\n\n> _Downloading from the server. Please wait, this may take a few minutes for larger files._` 
                         });
                     } catch (e) {
                         console.error(`❌ Failed to send downloading notice to: ${target.jid}`);
@@ -107,11 +107,12 @@ async function processAndSendApk(message, sock) {
                 }
             }
 
-
+            // 2. Telegram එකෙන් ෆයිල් එක ඩවුන්ලෝඩ් කිරීම
             console.log(`⏳ Downloading ${realFileName} from Telegram...`);
             await message.downloadMedia({ outputFile: filePath });
             console.log(`✅ Download Complete: ${realFileName}`);
 
+            // 3. ඩවුන්ලෝඩ් උනාට පස්සේ WhatsApp එකට APK එක යැවීම
             if (targets.length > 0) {
                 const msgText = message.message || "";
                 const appTitle = msgText.split('\n')[0] || realFileName;
@@ -119,8 +120,10 @@ async function processAndSendApk(message, sock) {
                 console.log(`📤 Sending APK to ${targets.length} groups...`);
 
                 const botJid = sock.user.id.split(':')[0] + '@s.whatsapp.net';
+                
+                // === මෙතන තමයි RAM එක බේරගන්න වෙනස කලේ ===
                 const sentMsg = await sock.sendMessage(botJid, {
-                    document: fs.readFileSync(filePath),
+                    document: { url: filePath }, // fs.readFileSync වෙනුවට { url: ... } පාවිච්චි කරා. මේකෙන් RAM එක ඉතුරු වෙනවා!
                     mimetype: "application/vnd.android.package-archive",
                     fileName: realFileName,
                     caption: `📥 *${appTitle}*\n\n📦 \`${realFileName}\` \n\n> 🚀 Powered by Syntiox`
@@ -128,23 +131,32 @@ async function processAndSendApk(message, sock) {
 
                 for (const target of targets) {
                     try {
+                        // ටිකක් වෙලා තියලා forward කරනවා කනෙක්ෂන් එක අවුල් නොයන්න
+                        await new Promise(resolve => setTimeout(resolve, 2000)); 
                         await sock.sendMessage(target.jid, { forward: sentMsg });
                     } catch (e) {
-                        console.error(`❌ Failed: ${target.jid}`);
+                        console.error(`❌ Failed to forward: ${target.jid}`);
                     }
                 }
                 console.log(`✅ Forwarded APK to all groups!`);
             }
 
-    
+            // ඩේටාබේස් එකට සේව් කරලා ෆයිල් එක ඩිලීට් කිරීම
             await new ApkHistory({ messageId: message.id, fileName: realFileName }).save();
 
             if (fs.existsSync(filePath)) {
                 fs.unlinkSync(filePath);
                 console.log(`🗑️ Deleted temp file. Server RAM & Disk freed up.`);
             }
+
+            // ෆයිල් එකක් ඉවරවෙලා ඊළඟ එකට යන්න කලින් තත්පර 5ක් ඉන්නවා සර්වර් එකට නිදහසේ හුස්ම ගන්න
+            await new Promise(resolve => setTimeout(resolve, 5000)); 
+
         } catch (err) {
             console.error("❌ Error processing APK:", err.message);
+            // එරර් එකක් ආවොත් තත්පර 10ක් බලන් ඉන්නවා (WhatsApp disconnect වෙලා නම් ආයෙ connect වෙන්න කල් දෙන්න)
+            console.log("⏳ Pausing for 10 seconds before next file...");
+            await new Promise(resolve => setTimeout(resolve, 10000));
         }
     }
 }
