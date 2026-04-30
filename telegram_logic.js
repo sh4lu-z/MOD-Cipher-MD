@@ -99,7 +99,7 @@ async function processAndSendApk(message, sock) {
                 for (const target of targets) {
                     try {
                         await sock.sendMessage(target.jid, { 
-                            text: `⏳ *Downloading New Update...*\n\n📦 \`${realFileName}\`\n\n> _Downloading from the server. Please wait, this may take a few minutes for larger files._` 
+                            text: `⏳ *New Update...*\n\n 📦\`${realFileName}\`` 
                         });
                     } catch (e) {
                         console.error(`❌ Failed to send downloading notice to: ${target.jid}`);
@@ -126,7 +126,7 @@ async function processAndSendApk(message, sock) {
                     document: { url: filePath }, // fs.readFileSync වෙනුවට { url: ... } පාවිච්චි කරා. මේකෙන් RAM එක ඉතුරු වෙනවා!
                     mimetype: "application/vnd.android.package-archive",
                     fileName: realFileName,
-                    caption: `📥 *${appTitle}*\n\n📦 \`${realFileName}\` \n\n> 🚀 Powered by Syntiox`
+                    caption: `📥 *${appTitle}*\n\n📦 \`${realFileName}\``
                 });
 
                 for (const target of targets) {
