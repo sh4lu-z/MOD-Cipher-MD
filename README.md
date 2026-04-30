@@ -1,76 +1,114 @@
-# Syntiox WhatsApp Auto-Poster Bot 🤖
+# 💠 Syntiox MOD-Cipher-MD 💠
 
-මෙය WhatsApp Channels සඳහා TikTok වීඩියෝ ස්වයංක්‍රීයව (Auto-post) පෝස්ට් කිරීමට සහ TikTok වීඩියෝ/ඔඩියෝ ඩවුන්ලෝඩ් කිරීමට සෑදූ විශේෂ WhatsApp Bot එකකි.
+![Banner](https://i.ibb.co/Fqkx25c5/balloon-Minimalist-Desktop-Wallpaper-1.png)
 
-## 🌟 Features (පහසුකම්)
-
-*   **Auto-Post to Channels**: ඔයා දෙන Keywords වලට අදාළ TikTok වීඩියෝ හොයාගෙන නියමිත වෙලාවට චැනල් එකට පෝස්ට් කිරීම.
-*   **Lock TikTok Pages**: චැනල් එකකට දවසකට දාන වීඩියෝ ගාණ (Daily Limit) සීමා කරලා, ඔයා කැමති TikTok පේජ් වලින් විතරක් වීඩියෝ වැටෙන්න හැදීම.
-*   **TikTok Downloader**: TikTok ලින්ක් එකක් දුන්නම ඒකේ වීඩියෝ එක, ෆොටෝස් (Slideshows) සහ ඔඩියෝ එක ඩවුන්ලෝඩ් කරලා දීම.
-*   **Channel Info**: ඕනෑම WhatsApp චැනල් එකක ලින්ක් එකක් දුන්නම ඒකේ ID එක, නම, Subscribers ගාණ වගේ විස්තර අරන් දීම.
-*   **MongoDB Session**: WhatsApp සෙෂන් එක MongoDB ඩේටාබේස් එකක සේව් වෙන නිසා බොට්ව රීස්ටාට් කළත් ආයේ QR ස්කෑන් කරන්න ඕනේ නැහැ.
-
-## 🛠️ Commands (කමාන්ඩ්ස්)
-
-*   `.addct [category] [minutes] [keywords]` - චැනල් එකකට ඔටෝ පෝස්ට් වෙන්න සෙට් කිරීම. (උදා: `.addct songs 30 trending,music`)
-*   `.locktiktok [channel_jid] [daily_limit] [tiktok_user1,user2]` - චැනල් එකකට TikTok පේජ් ලොක් කිරීම සහ දවසකට දාන ගාණ සීමා කිරීම.
-*   `.delct` - චැනල් එකේ ඔටෝ පෝස්ට් වෙන එක නවත්වන්න.
-*   `.tiktok [url]` හෝ `.tt [url]` - TikTok වීඩියෝවක් හෝ ෆොටෝස් ඩවුන්ලෝඩ් කරන්න.
-*   `.tkaudio [url]` හෝ `.tta [url]` - TikTok ඔඩියෝ එකක් ඩවුන්ලෝඩ් කරන්න.
-*   `.chinfo [channel_link]` - WhatsApp චැනල් එකක විස්තර බලාගන්න.
-*   `.status` - දැනට බොට් ඇක්ටිව් වෙලා තියෙන චැනල් විස්තර බලාගන්න.
-*   `.jid` - දැනට ඉන්න Chat එකේ හෝ Channel එකේ ID එක බලාගන්න.
-
-## 🚀 How to Start (බොට්ව රන් කරන විදිහ)
-
-### 1. අවශ්‍ය දේවල් (Prerequisites)
-*   [Node.js](https://nodejs.org/) ඉන්ස්ටෝල් කරලා තියෙන්න ඕනේ.
-*   [MongoDB](https://www.mongodb.com/) ඩේටාබේස් URL එකක් තියෙන්න ඕනේ.
-
-### 2. පැකේජ් ඉන්ස්ටෝල් කිරීම
-ටර්මිනල් එකේ මේ කමාන්ඩ් එක ගහන්න:
-```bash
-npm install
-```
-
-### 3. Environment Variables (වැදගත්)
-බොට්ව රන් කරන්න කලින් මේ දේවල් අනිවාර්යයෙන් දෙන්න ඕනේ:
-*   `MONGODB_URL`: ඔයාගේ MongoDB කනෙක්ෂන් ලින්ක් එක. (උදා: `mongodb+srv://user:pass@cluster.mongodb.net/bot`)
-*   `SESSION_ID`: ඔයාගේ සෙෂන් එකට නමක්. (උදා: `session-1`)
-*   `PAIRING_NUMBER`: ඔයාගේ WhatsApp නම්බර් එක (රටේ කෝඩ් එකත් එක්ක, උදා: `94712345678`). මේක දුන්නම QR වෙනුවට Pairing Code එකක් එනවා.
-
-Windows CMD එකේ නම්:
-```cmd
-set MONGODB_URL=your_mongodb_url
-set SESSION_ID=session-1
-set PAIRING_NUMBER=94712345678
-```
-Linux/Mac/Termux එකේ නම්:
-```bash
-export MONGODB_URL="your_mongodb_url"
-export SESSION_ID="session-1"
-export PAIRING_NUMBER="94712345678"
-```
-
-### 4. බොට්ව ඔන් කිරීම
-```bash
-npm start
-```
-*මේ කමාන්ඩ් එක ගැහුවම ටර්මිනල් එකේ **QR Code** එකක් පෙන්නයි. ඔයාගේ ෆෝන් එකේ WhatsApp එකට ගිහින් Linked Devices -> Link a Device ගිහින් ඒ QR එක ස්කෑන් කරන්න.*
+A high-performance, multi-functional WhatsApp automation bot designed for content creators, news publishers, and e-commerce managers. Powered by **Node.js**, **Baileys**, and **Google Gemini AI**.
 
 ---
 
-## 🐳 Docker Setup (ඩොකර් වලින් රන් කරනවා නම්)
+## 🌟 Key Features
 
-ඔයාට VPS එකක හරි Docker තියෙන තැනක හරි රන් කරන්න ඕන නම්:
+### 📰 AI-Powered News Automation
+Automatically scrapes high-authority tech and cybersecurity RSS feeds, uses **Gemini 1.5 Flash** to rewrite content into professional, bilingual (English & Sinhala) WhatsApp messages, and publishes them to your target groups/channels.
 
-1. **Docker Image එක හදාගන්න:**
+### 🎥 Intelligent TikTok Forwarding
+Detects TikTok links in real-time, downloads the video (watermark-free), cleans the captions (removes hashtags), and forwards it directly to your configured WhatsApp Channel.
+
+### 📦 Telegram-to-WhatsApp APK Bridge
+Monitors dedicated Telegram channels for the latest APK updates, downloads them, and instantly forwards them to your WhatsApp communities. Includes version tracking to avoid duplicates.
+
+### 🛒 Smart Order Management System
+An advanced "Smart Filter" that detects order requests, provides interactive menus for customers to confirm orders, handles payment receipt uploads, and provides an Admin Panel for one-click approval or rejection.
+
+### 📊 Channel Intelligence
+Fetch detailed metadata (IDs, Subscriber counts, Names) from any WhatsApp Channel using simple invite links.
+
+---
+
+## 🛠️ Technology Stack
+
+- **Runtime:** Node.js
+- **API:** [Sandes-Baileys-V2](https://github.com/sandesissu7-collab/sandes-baileys-v02) (WhatsApp Web API)
+- **AI Engine:** Google Gemini AI (Generative Content API)
+- **Database:** MongoDB (Session Persistence & History Tracking)
+- **Automation:** Node-Cron & Asynchronous Background Loops
+
+---
+
+## 🚀 Quick Start Guide
+
+### 1️⃣ Prerequisites
+- **Node.js** (v18 or higher)
+- **MongoDB** (Atlas or Local instance)
+- **Gemini API Key** (Get it from [Google AI Studio](https://aistudio.google.com/))
+
+### 2️⃣ Installation
+```bash
+git clone https://github.com/sh4lu-z/MOD-Cipher-MD.git
+cd MOD-Cipher-MD
+npm install
+```
+
+### 3️⃣ Configuration
+Create a `.env` file in the root directory and add the following variables:
+
+| Variable | Description |
+| :--- | :--- |
+| `MONGODB_URL` | Your MongoDB connection string |
+| `SESSION_ID` | A unique name for your session (e.g., `Syntiox-Main`) |
+| `PAIRING_NUMBER` | Your WhatsApp number (e.g., `94712345678`) |
+| `GEMINI_API_KEYS` | Your Gemini API keys (comma-separated for rotation) |
+| `ADMIN_NUMBER` | WhatsApp JID of the bot administrator |
+| `TELEGRAM_API_ID` | Your Telegram API ID |
+| `TELEGRAM_API_HASH` | Your Telegram API Hash |
+| `TELEGRAM_SESSION_STRING` | Your Telegram session string |
+| `TELEGRAM_CHANNEL_ID` | ID of the source Telegram channel |
+
+### 4️⃣ Execution
+```bash
+npm start
+```
+*Follow the instructions in the terminal to link your WhatsApp account via QR code or Pairing Code.*
+
+---
+
+## ⌨️ Command Reference
+
+| Command | Usage | Description |
+| :--- | :--- | :--- |
+| `/addnews` | `/addnews [JID]` | Adds a group/channel to news automation |
+| `/setup` | `/setup [Channel_JID]` | Locks a channel for manual TikTok forwarding |
+| `/chinfo` | `/chinfo [Link]` | Fetches metadata for a WhatsApp Channel |
+| `/setapk` | `/setapk` | Enables APK updates for the current group |
+| `/delapk` | `/delapk` | Disables APK updates for the current group |
+| `/status` | `/status` | Displays bot performance and target stats |
+| `/jid` | `/jid` | Retrieves current Chat and Sender JIDs |
+| `/delct` | `/delct [JID]` | Removes all active setups for a specific JID |
+
+---
+
+## 🐳 Docker Deployment
+
+Run the bot in a containerized environment:
+
+1. **Build the Image:**
    ```bash
    docker build -t syntiox-bot .
    ```
-2. **Docker Container එක රන් කරන්න:**
-   (මුලින්ම QR එක ස්කෑන් කරන්න ඕන නිසා `-it` දාලා රන් කරන්න)
+2. **Run the Container:**
    ```bash
-   docker run -it --name my-bot -e MONGODB_URL="your_mongodb_url" -e SESSION_ID="session-1" syntiox-bot
+   docker run -it --env-file .env syntiox-bot
    ```
-   QR එක ස්කෑන් කරලා කනෙක්ට් වුණාට පස්සේ, ඔයාට පුළුවන් කන්ටේනර් එක Background එකේ දුවන්න දෙන්න.
+
+---
+
+## 📄 License & Credits
+
+- **Developer:** [Syntiox Team](https://github.com/sh4lu-z)
+- **License:** ISC
+- **Powered by:** Baileys & Google Gemini
+
+---
+<p align="center">
+  <i>Unlocking the future of AI, Cybersecurity, and coding. Syntiox: Where logic meets innovation.</i>
+</p>
